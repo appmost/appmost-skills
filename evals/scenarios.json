@@ -362,5 +362,41 @@
       "Keep the primary action, content grid and natural text growth. Use the current supported surface and padding fields; do not invent format properties.",
       "Distinguish static geometry checks from visual shielding; a warning-free validator and a clear final row alone do not prove the initial viewport is correct."
     ]
+  },
+  {
+    "id": "form-writing-position",
+    "skill": "appmost",
+    "prompt": "The first line jumps when I type in Notes. The caption above the field intentionally floats. Keep that behavior.",
+    "expected": [
+      "Compare empty and populated states at the same width and text size. Distinguish the moving caption from the intended writing position.",
+      "Preserve the floating caption and verify the first line remains readable. Report any state the host cannot show."
+    ]
+  },
+  {
+    "id": "action-and-group-edges",
+    "skill": "appmost",
+    "prompt": "Align Save with the surrounding settings group. On the plain version of the page, align it with the text column. Keep the two secondary choices equally prominent.",
+    "expected": [
+      "Check both painted edges against the appropriate reference in each layout. Account for native insets before adding padding.",
+      "Preserve internal label spacing, usable hit areas and the equal emphasis of the two choices. Leave an already aligned variant unchanged."
+    ]
+  },
+  {
+    "id": "title-in-context",
+    "skill": "appmost",
+    "prompt": "The detail title repeats above the description and the content-only preview has a blank strip at the top. Keep the description and Back action.",
+    "expected": [
+      "Inspect the actual pushed presentation with its bars and the scrolled state where supported. Separate reserved space from authored padding.",
+      "Avoid a duplicate heading, preserve navigation and allow the target platform to position the title."
+    ]
+  },
+  {
+    "id": "single-fix-update",
+    "skill": "appmost-release",
+    "prompt": "Draft release notes for this update. Search was already public. The only change fixes a crash when opening an empty folder. An internal refactor made this possible.",
+    "expected": [
+      "Describe the verified empty-folder fix without claiming search is new or padding the list with technical changes.",
+      "Draft only. Do not upload or publish anything."
+    ]
   }
 ]

@@ -8,6 +8,12 @@ Capture the real app in meaningful populated and relevant alternate states, usin
 
 Use app-owned export/rendering tools where available. Keep source images, context and final compositions distinguishable. Never edit UI pixels to imply a working feature or fix a layout only inside marketing artwork. Use generated imagery for permitted content/backgrounds, not as evidence that the actual app ran.
 
+## Release notes
+
+Compare the selected build with the previous public version for the same platform. Describe what changed for the person using the app. For example, if a fix preserves a draft after closing the editor, say “You can now close the editor and return to your draft.” Leave out implementation details unless they affect a decision the user needs to make.
+
+A single verified fix can be the whole update. If the previous version is unavailable, flag uncertain claims for review before calling a feature new. Keep reviewer setup steps in the review notes.
+
 ## Readiness questions
 
 - Is the selected app/build/source identity unambiguous, and are the essential flows complete?

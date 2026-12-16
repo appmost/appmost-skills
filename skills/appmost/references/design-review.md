@@ -12,11 +12,17 @@ A visible edge includes safe/content bounds, ancestor spacing, row outerMargins,
 
 At a visible surface boundary, application text must never touch, cross or straddle the painted edge. Check every facing side against the actual row, card, native group or ancestor that paints the surface. Include time/value columns and nested text. Keep outer surface alignment and internal text clearance as separate constraints; moving the surface with outer margins does not add internal clearance. Count verified intrinsic template insets once.
 
-Measure adjacent actionable rows with their actual state-dependent neighbors, especially where an occasional action appears. Review both the measured frames and the image, and remeasure after a change. Give each gap one owner. A card's outside alignment and its internal content padding are separate decisions. Preserve intentional carousel peeks, icon columns and media treatment. Use the actual navigation guide where measured; do not impose one hard-coded navbar margin on every device.
+Measure adjacent actionable rows with their actual state-dependent neighbors, especially where an occasional action appears. Review both the measured frames and the image, and remeasure after a change. Account for both rows and their parent. For example, if the first row contributes 3 units below its text and the next contributes 5 above, the visible gap is already 8 before adding any stack spacing. Adjust only the remaining difference. A card's outside alignment and its internal content padding are separate decisions. Preserve intentional carousel peeks, icon columns and media treatment. Use the actual navigation guide where measured; do not impose one hard-coded navbar margin on every device.
 
 minCellDynamicHeight is a minimum, not the rendered height. Natural text wrapping, controls, template insets, margins and padding all matter. Let noninteractive text grow with content. Keep interactive hit areas usable; Appmost's current guidance uses at least 44 logical points. Do not enlarge every text row to a control's minimum or add padding in proportion to text length.
 
 Do not hide excessive spacing by clipping text or applying a small maximum height. A template that renders one label does not gain a subtitle because extra label data was supplied. Confirm the selected template's content capacity.
+
+## Check forms and full-width actions
+
+- Compare a multiline field when empty and filled at the same width and text size. Check the placeholder and first entered line against the field’s top and leading edges. Look for an unexpected jump as typing begins. Allow for intentional changes such as a floating label.
+- In a group of rows with trailing values, pickers or toggles, compare the visible controls with the intended group edge. Different controls can have different built-in insets. Check their tap areas separately before changing row height or padding.
+- When a full-width action should align with nearby content, compare both outer button edges with the intended grid. A plain page may use the text column. An inset list may already align the button with the group surface. Check the list and row insets before changing `contentPadding`. Preserve the space inside the button around its label.
 
 ## Review loop
 

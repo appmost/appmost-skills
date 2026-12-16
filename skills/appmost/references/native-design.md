@@ -40,6 +40,12 @@ For a group that needs custom composition or a custom surface, use one container
 
 Inspect adjacent rows, headings and help text together. Check the intended grouping in relevant appearances and at larger text sizes.
 
+## Titles across presentations
+
+Check the page through its actual navigation path. A root page, a pushed detail and a modal can present the same title differently. If an expanded title is requested, inspect the first row at the top and the title as the page scrolls. A compact title can align differently across platforms.
+
+If the design calls for a subtitle, check what the target bar supports. When only a single title is available, supporting text can sit in the content. Keep the page name meaningful and check for a duplicated heading or a missing navigation action. A preview that omits status indicators may still reserve space for them. Confirm the full presentation before removing apparent blank space.
+
 ## Titleless navigation and top-edge images
 
 Prefer a transparent header over leading imagery intended to reach the top edge. A hidden navigation title alone does not establish that text can flow behind system bars. Preserve useful titles on ordinary lists/settings and meaningful page/tab labels. Keep native Back/Close actions instead of hiding the whole navigation bar.

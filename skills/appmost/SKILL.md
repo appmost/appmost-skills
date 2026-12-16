@@ -4,7 +4,7 @@ description: "Create, edit and visually review apps through Appmost MCP, includi
 license: "Appmost Skills Limited Use License 1.0. See LICENSE.txt."
 metadata:
   author: "Appmost"
-  version: "0.1.33"
+  version: "0.1.34"
   appmost-document-version: "2"
   appmost-format-reviewed: "2.2.0"
   appmost-format-review-date: "2026-11-14"
@@ -65,7 +65,7 @@ Read [native design choices](references/native-design.md) for platform chrome, m
 
 Use list_preview_contexts to choose supported device, renderer, appearance, language and text size. Keep that context stable through a comparison. Prefer review_page for an image plus actual layout measurements from the same preview; use render_page or the available equivalent when measurements are unavailable.
 
-Inspect the image and use returned model paths and frames to locate problems. Compare gaps and insets in the same context. The [vertical spacing check](references/design-review.md#verify-vertical-spacing) can help when measurements are available. For supported adjustments, pass the returned plan unchanged from plan_layout_adjustment to apply_layout_adjustment. Verify the relevant [design quality checks](references/design-quality.md).
+Inspect the image and use returned model paths and frames to locate problems. For forms and full-width actions, [compare visible edges](references/design-review.md#check-forms-and-full-width-actions) in the same context. The [vertical spacing check](references/design-review.md#verify-vertical-spacing) can help when measurements are available. For supported adjustments, pass the returned plan unchanged from plan_layout_adjustment to apply_layout_adjustment. Verify the relevant [design quality checks](references/design-quality.md).
 
 Check the requested outcome, including newly reachable states. If the first render meets the brief, stop there. Correct concrete issues and inspect a fresh render after changes. Keep the [handoff](references/reference-fidelity.md#evidence-and-handoff) proportional to the task.
 
