@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import unquote
 
 SKILL_TOP_LEVEL = {"SKILL.md", "LICENSE.txt", "references", "agents", "scripts", "assets"}
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".svg", ".toml", ".sh"}
@@ -16,7 +17,16 @@ SECRET_PATTERNS = [
     ("AWS access key", re.compile(r"(?:AKIA|ASIA)[A-Z0-9]{16}")),
     ("bearer credential", re.compile(r"(?i)authorization:\s*bearer\s+[A-Za-z0-9._~-]{20,}")),
     ("credential-bearing URL", re.compile(r"https?://[^/\s:@]+:[^/\s@]+@")),
-    ("private workstation path", re.compile("/" + "Users/" + r"[^\s/]+/|/" + "home/" + r"[^\s/]+/|/" + "private/var/folders/")),
+    ("private workstation path", re.compile(r"(?i)/(?:users|home)/[^\s/]+")),
+    ("local path", re.compile(r"(?i)(?:[a-z]:[\\/]+users[\\/]|file:[/][/]|/(?:volumes|tmp|var/folders|private/tmp|mnt)/|(?:~|\$HOME|%USERPROFILE%)[\\/]+(?:desktop|documents|downloads|projects|\.ssh|\.codex|programming)[\\/])")),
+    ("private endpoint", re.compile(r"(?i)\b(?:local[h]ost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|[\w-]+\.(?:internal|local))\b")),
+    ("email address", re.compile(r"(?i)[\w.+-]+@(?!example\.(?:com|org|net)(?![\w.-]))[\w.-]+\.[a-z]{2,}")),
+    ("source or artifact digest", re.compile(r"(?i)\b[0-9a-f]{64}\b")),
+    ("unique identifier", re.compile(r"(?i)\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b")),
+    ("credential assignment", re.compile(r"""(?i)\b(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)["']?\s*[:=]\s*["']?[\w./+=-]{8,}""")),
+    ("workspace detail", re.compile(r"(?i)(?:\.derived-data[\w-]*/|\.(?:codex|git)/worktrees/|\.(?:xcuserdatad|xcodeproj)/|\.firebaseapp\.com\b|\.cloudfunctions\.net\b|\.run\.app\b)")),
+    ("operator note", re.compile(r"(?i)\b(?:owner|user)[ -](?:instructed|approved|feedback)\s*[:(]|(?:my|our) (?:private repo|local checkout|workstation)\b")),
+    ("private artifact", re.compile(r"(?i)\b[\w.-]+\.(?:p8|p12|mobileprovision|keychain-db|appmostapp)\b")),
 ]
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\n]+)\)")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -169,7 +179,9 @@ def check_links(path: Path, boundary: Path) -> list[str]:
     return errors
 
 def scan_text(text: str) -> list[str]:
-    return [name for name, expression in SECRET_PATTERNS if expression.search(text)]
+    decoded = unquote(text).replace("\\", "/")
+    return [name for name, expression in SECRET_PATTERNS
+            if expression.search(text) or expression.search(decoded)]
 
 def validate_repository(root: Path) -> list[str]:
     root = root.resolve()
@@ -204,6 +216,7 @@ def validate_repository(root: Path) -> list[str]:
     skills = sorted(path for path in skills_root.iterdir() if path.is_dir()) if skills_root.exists() else []
     if not skills:
         errors.append("no skills found")
+    sources = set(visible_files(root))
     for skill in skills:
         try:
             metadata, body = frontmatter(skill / "SKILL.md")
@@ -227,13 +240,19 @@ def validate_repository(root: Path) -> list[str]:
             if not re.search(r'^  display_name:\s*"[^"]+"\s*$', ui, re.M):
                 errors.append(f"{skill.name}: missing display name")
             for path in skill_files(skill):
+                if path not in sources:
+                    errors.append("ignored file would enter a skill package")
+                    continue
                 if path.suffix == ".md":
                     errors.extend(f"{path.relative_to(root)}: {message}" for message in check_links(path, skill))
         except (OSError, ValueError) as exc:
             errors.append(f"{skill.name}: {exc}")
 
-    for path in visible_files(root):
+    for path in sorted(sources):
         relative = path.relative_to(root)
+        if scan_text(str(relative)):
+            errors.append("sensitive source filename")
+            continue
         if path.is_symlink():
             errors.append(f"{relative}: repository source symlink")
             continue

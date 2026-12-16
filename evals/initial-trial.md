@@ -13,7 +13,7 @@ Date: 2026-11-14. Method: author-run smoke test using the candidate appmost skil
 - Replaced an unsuitable header template after measuring a 16pt difference in leading content edges.
 - Capped editorial content width for a readable tablet composition and used native selectable-row navigation.
 
-Final native source revision: 934152fa37b1ce690cddfaf1bdd4491c207c98059b72dc10272f43605ae0237e. The five final payload checks returned no errors or warnings.
+The five final payload checks returned no errors or warnings.
 
 ## What changed in the skill
 
@@ -27,6 +27,6 @@ The largest-text capture shows natural wrapping and content extending beyond the
 
 A filled-button variant lost its visible caption during the wider native rendering experiment despite retaining the declared title. The final basic example uses native row navigation. This observation needs separate runtime/contract reproduction; it is not a reason to add a universal design workaround to the skill.
 
-No real backend request, personal device, build, upload, store review or public deployment was used. The previously open project/page was restored after native trials. Screenshots and the local demo are retained outside this repository for owner feedback; no private project content is copied into this report.
+No real backend request, personal device, build, upload, store review or public deployment was used.
 
 The 15 scenarios remain a future behavioral evaluation set. Repository unit tests verify package structure and safety, not the quality of all generated apps.

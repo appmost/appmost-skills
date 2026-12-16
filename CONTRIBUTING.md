@@ -2,7 +2,7 @@
 
 ## Publication boundary
 
-Prepare every tracked change, commit message and shared repository discussion for public reading even while this repository is private. Apply this rule when updating these instructions, skill metadata and examples too.
+Prepare every tracked change, commit message and shared repository discussion for public reading on every branch. Apply this rule when updating these instructions, skill metadata and examples too.
 
 Use published Appmost contracts, public documentation and synthetic fixtures. Read access to a private repository, conversation or MCP result does not authorize publishing its contents. Never include credentials, customer data, private discussions, account-specific identifiers, internal logs, signing material or confidential implementation details. Public URLs and identifiers deliberately published by their owners are acceptable.
 
@@ -19,6 +19,21 @@ Before adding a rule, use [guidance placement](docs/skill-design.md#where-guidan
 Prefer current MCP discovery over copied tool schemas. Tool names in guides are examples whose availability must be checked. Update a guide only against the relevant runtime contract; do not infer shipping availability from a source branch or product name.
 
 Keep both skills scoped to creating and delivering customer apps in Appmost. Add an Appmost Design skill only after its workflows have their own verified capability baseline. Never add project-format fields or workaround models to make a skill example function.
+
+## Before the first push
+
+Use a verified GitHub noreply address for both author and committer. Install the local pre-push check from a trusted checkout. If a hook already exists, integrate the check without replacing existing safeguards. Refresh both files when the checks change.
+
+```sh
+hooks=$(git rev-parse --git-path hooks)
+mkdir -p "$hooks"
+test ! -e "$hooks/pre-push" && test ! -e "$hooks/repo_checks.py" &&
+  cp scripts/repo_checks.py "$hooks/" &&
+  cp scripts/check_push.py "$hooks/pre-push" &&
+  chmod +x "$hooks/pre-push"
+```
+
+Check that Git uses this hook directory. The hook checks branch updates and stops other ref types for separate review. CI repeats the branch checks after publication. Review names, links, examples and prose manually for private context before pushing. Keep source fingerprints, operator notes and raw evidence outside the repository. Never paste a rejected value into a test, report or commit message.
 
 ## Verify changes
 

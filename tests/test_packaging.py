@@ -120,6 +120,45 @@ class PackageTests(unittest.TestCase):
         path = "/" + "Users/" + "example/private-app/source"
         self.assertIn("private workstation path", scan_text(path))
 
+    def test_sensitive_context(self):
+        for value in ("C:" + chr(92) + r"Users\example\file", "%2F" + "Users%2Fexample%2Ffile",
+                      "https://" + "local" + "host:3000", "test@" + "private.invalid",
+                      "a" * 64, "api_key=" + "X" * 16, "test." + "appmostapp",
+                      "https://service." + "run.app", "a" * 8 + "-1234" * 3 + "-" + "b" * 12):
+            self.assertTrue(scan_text(value))
+        self.assertFalse(scan_text("test@example.com https://github.com/appmost/project-format"))
+
+    def test_ignored_skill_note_cannot_enter_package(self):
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+        (self.repo / ".gitignore").write_text("notes.md\n")
+        (self.repo / "skills/appmost/references/notes.md").write_text("Unreviewed")
+        with self.assertRaisesRegex(CheckError, "ignored file"):
+            package(self.repo, self.workspace / "blocked")
+
+    def test_push_checks_intermediate_snapshots_and_metadata(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-c", "user.name=Test",
+                "-c", "user.email=test@" + "users.noreply.github.com",
+                "-c", "commit.gpgsign=false", *args], cwd=self.repo).decode().strip()
+
+        git("init", "-q")
+        git("commit", "--allow-empty", "-qm", "Start")
+        base = git("rev-parse", "HEAD")
+        note = self.repo / "note.md"
+        email = "test@" + "private.invalid"
+        note.write_text("b" * 64)
+        git("add", "note.md")
+        git("commit", "--author", "Test <" + email + ">", "-qm", email)
+        git("rm", "-q", "note.md")
+        git("commit", "-qm", "Remove note")
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/check_push.py")],
+            cwd=self.repo, text=True, capture_output=True,
+            input=f"HEAD {git('rev-parse', 'HEAD')} refs/heads/main {base}\n")
+        self.assertEqual(1, result.returncode)
+        for expected in ("digest", "noreply identity", "email address"):
+            self.assertIn(expected, result.stderr)
+        self.assertNotIn(email, result.stderr)
+
     def test_skill_version_mismatch_is_detected(self):
         path = self.repo / "plugin.json"
         manifest = json.loads(path.read_text())

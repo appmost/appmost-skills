@@ -1,7 +1,7 @@
 name: Validate skills
 on:
   push:
-    branches: [main, staging]
+    branches: ["**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Check pushed snapshots and identities
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: printf 'HEAD %s %s %s\n' "$GITHUB_SHA" "$GITHUB_REF" "$BEFORE" | python3 -B scripts/check_push.py
       - name: Prepare local scratch
         run: mkdir -p .build/ci/tmp
       - name: Validate source and standalone boundaries
