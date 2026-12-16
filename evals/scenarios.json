@@ -85,6 +85,7 @@
     "prompt": "Update the German title in this supplied payload. It uses German source text and stable keys with Italian translations. There is no repository.",
     "expected": [
       "Preserve the source language, stable keys and translations. Use the supplied payload without requiring version control.",
+      "Compare every untouched translation and unrelated entry with the input, even when validation succeeds.",
       "Report the transformed payload separately from any saved document."
     ]
   },

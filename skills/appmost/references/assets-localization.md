@@ -49,6 +49,8 @@ Validate actual file references and confirm the final native render. Treat file 
 
 Follow the project's source language and key convention, including stable identifiers where used. For a new app, use the requested language and the host's supported localization model. Reuse matching keys and preserve existing translations and callers when a key changes.
 
+Before editing one language, read the current entry. Some hosts replace the entire value for a key in `upsert_translation_entries`. Merge the change into the complete entry and send all its locales when the tool accepts that form. Compare the returned payload with the original before saving. Check that the key, untouched translations and unrelated entries remain intact. A successful localization check alone can miss a dropped language.
+
 Use the current translation tools to synchronize referenced keys and supported languages. Validate missing entries, unused keys and language declarations; an automatic key sync does not supply correct translated copy.
 
 Review real localized renders, especially long labels, buttons, narrow columns and multiline text. Let text wrap and grow. Use the same language and text-size context for before/after comparisons. Inspect applied text-size metadata rather than assuming a requested size overrides a project lock.

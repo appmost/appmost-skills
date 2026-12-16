@@ -39,3 +39,7 @@ Freeze the content and required visible affordances before comparing prompts. If
 Exercise a no-image editorial page with one featured item and secondary records. Inspect the feature's title/byline/body hierarchy, the visible primary button, actual header/text/icon/button edges, inherited separators, content-driven row heights and the section gap after the excerpt or action. A page that merely loses imagery, buttons, color or meaningful emphasis has not demonstrated better craft. Include an independently generated repeat and a nearby category; identify recipe-specific evidence and untested adaptation honestly.
 
 Report structural acceptance, visual judgment and user preference as separate outcomes. Label contact sheets as schema/generator checks when that is all that ran. Zero automatic layout warnings does not establish attractive composition.
+
+## Single-language edit
+
+For `project-language-and-source`, include a second key and at least two languages in the synthetic input. Compare the original payload and the returned payload before saving. For example, run `python3 -B evals/check_translation_edit.py before.json after.json title de Übersicht` from the repository root. Supply the actual key, language and expected replacement. The check compares localization entries only. Verify the title binding, unchanged source and handoff separately.

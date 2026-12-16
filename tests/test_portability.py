@@ -40,3 +40,18 @@ class PortabilityTests(unittest.TestCase):
         for case in scenarios:
             self.assertTrue(case["expected"] and case["prompt"])
             self.assertTrue((ROOT / "skills" / case["skill"] / "SKILL.md").is_file())
+
+    def test_translation_edit_preserves_other_locales_and_keys(self):
+        sys.path.insert(0, str(ROOT / "evals"))
+        self.addCleanup(sys.path.pop, 0)
+        from check_translation_edit import check_edit
+
+        other = {"it": "Info"}
+        before = {"localizations": {"title": {"de": "Start", "it": "Inizio"}, "info": other}}
+        updated = {"de": "Übersicht", "it": "Inizio"}
+        for entries in ({"title": {"de": "Übersicht"}, "info": other},
+                        {"title": updated}, {"renamed": updated, "info": other}):
+            with self.assertRaises(ValueError):
+                check_edit(before, {"localizations": entries}, "title", "de", "Übersicht")
+        check_edit(before, {"localizations": {"title": updated, "info": other}},
+                   "title", "de", "Übersicht")
