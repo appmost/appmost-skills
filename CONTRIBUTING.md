@@ -14,7 +14,7 @@ There is intentionally no AGENTS.md or private instruction overlay in this initi
 
 ## Change the right layer
 
-Before adding a rule, use [guidance placement](docs/skill-design.md#where-guidance-belongs) to choose its owner and affected consumers. Keep workflow decisions in SKILL.md. Put substantial task-specific detail in references linked from that skill. A skill must remain useful when installed alone: do not link to sibling skills or repository-only documentation for required runtime instructions.
+Review [portability](docs/skill-design.md#portability-review) and [guidance placement](docs/skill-design.md#where-guidance-belongs) before adding a rule. Check that the task still works with a different locale, design system and toolset. Include a scenario that exercises a valid alternative. Keep each skill usable on its own and link required runtime guidance within its directory.
 
 Prefer current MCP discovery over copied tool schemas. Tool names in guides are examples whose availability must be checked. Update a guide only against the relevant runtime contract; do not infer shipping availability from a source branch or product name.
 

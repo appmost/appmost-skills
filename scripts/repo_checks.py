@@ -183,6 +183,25 @@ def scan_text(text: str) -> list[str]:
     return [name for name, expression in SECRET_PATTERNS
             if expression.search(text) or expression.search(decoded)]
 
+# Flag recurring unconditional instructions. Review context and alternatives manually.
+PORTABILITY_PATTERNS = {
+    "required image provider": r"\b(?:lock|require|obtain|generate|use|needs?)\b[^.!?\n]{0,55}\bImageGen\b",
+    "mandatory reference step": r"\b(?:run the reference check|require a sketch)\b[^.!?\n]{0,55}\bbefore\b",
+    "fixed edit quota": r"\bat least one (?:substantive |source )*correction\b|\bplan one to three iterations\b",
+    "fixed localization language": r"\buse English localization source\b|\balways use English\b",
+    "fixed source workflow": r"\buse the saved, versioned\b",
+    "absolute style rule": r"\bcentered\b[^.!?\n]{0,60}\b(?:fails|as a defect)\b",
+    "fixed verification policy": r"\b(?:never use|do not introduce) (?:computer.control|UI automation)\b",
+}
+
+
+def scan_guidance(path: str, text: str) -> list[str]:
+    if not path.startswith(("skills/", "evals/")):
+        return []
+    return [label for label, pattern in PORTABILITY_PATTERNS.items()
+            if re.search(pattern, text, re.I)]
+
+
 def validate_repository(root: Path) -> list[str]:
     root = root.resolve()
     errors = []
@@ -271,6 +290,8 @@ def validate_repository(root: Path) -> list[str]:
             errors.append(f"{relative}: binary source requires explicit review")
             continue
         errors.extend(f"{relative}: possible {finding}" for finding in scan_text(text))
+        errors.extend(f"{relative}: review {finding}"
+                      for finding in scan_guidance(relative.as_posix(), text))
         if path.suffix == ".md" and relative.parts[0] != "skills":
             errors.extend(f"{relative}: {message}" for message in check_links(path, root))
     return errors

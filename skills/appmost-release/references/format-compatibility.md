@@ -25,11 +25,3 @@ A stored project version such as versions/1, the app's marketing/build version, 
 6. Keep declared format validity, MCP edit capability, preview behavior and target runtime/build evidence separate. Run the available checks relevant to the change; report missing target-platform or exact-release evidence explicitly. Delivery still requires source-bound build/provider evidence and the user's existing authorization.
 
 For example, maxCellWidth is introduced in public format 2.2.0. When targeting an older reference, do not emit it merely because the skill was reviewed against 2.2.0. A newer same-major host may expose additional capabilities; inspect those contracts rather than claiming the entire newer release is verified.
-
-## Maintain the compatibility record
-
-Review a published specification, its release manifest and relevant registry/schema changes before advancing the baseline. Pin the specification URL to a public commit, verify the selected release's artifact hashes, and update the reference/date together with affected guidance. Do not copy an unpublished local release or a private source revision into this record.
-
-Run repository validation, unit tests and standalone packaging. Exercise affected synthetic behavior where suitable tools are available and record its exact source, host and renderer separately. Keep reference-review as the evidence kind unless a separately reviewed verification policy supports a stronger claim. A smoke test does not certify every feature of a format release.
-
-A wording-only skill update may change the skill/package version while leaving the format baseline/date untouched. Do not automatically synchronize the baseline with the latest release number. The repository checks verify metadata consistency and packaging; they do not contact the host, certify runtime compatibility or prove that a newer format was tested.

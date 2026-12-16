@@ -144,18 +144,18 @@ class PackageTests(unittest.TestCase):
         git("init", "-q")
         git("commit", "--allow-empty", "-qm", "Start")
         base = git("rev-parse", "HEAD")
-        note = self.repo / "note.md"
+        note = self.repo / "skills/appmost/references/note.md"
         email = "test@" + "private.invalid"
-        note.write_text("b" * 64)
-        git("add", "note.md")
+        note.write_text("b" * 64 + "\nMake at least one correction.")
+        git("add", str(note))
         git("commit", "--author", "Test <" + email + ">", "-qm", email)
-        git("rm", "-q", "note.md")
+        git("rm", "-q", str(note))
         git("commit", "-qm", "Remove note")
         result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/check_push.py")],
             cwd=self.repo, text=True, capture_output=True,
             input=f"HEAD {git('rev-parse', 'HEAD')} refs/heads/main {base}\n")
         self.assertEqual(1, result.returncode)
-        for expected in ("digest", "noreply identity", "email address"):
+        for expected in ("digest", "noreply identity", "email address", "fixed edit quota"):
             self.assertIn(expected, result.stderr)
         self.assertNotIn(email, result.stderr)
 

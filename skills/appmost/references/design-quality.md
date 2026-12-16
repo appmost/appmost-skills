@@ -12,7 +12,7 @@ Avoid recurring generated defaults: identical card stacks on every page, excessi
 
 ## 2. Platform and behavior
 
-Use native navigation, tab bars, modal dismissal, menus and available controls. Check that no custom content duplicates system chrome, including the screen title. A short, occasional edit on a settings screen usually belongs in a focused native sheet opened by a labeled row. Keep frequent, essential form input in the main flow. Verify that X, back, cancel and confirm perform their distinct intended actions. Compare each top-bar icon and accessible name with its actual destination; follow [top-bar actions and destinations](navigation-data.md#top-bar-actions-and-destinations) rather than assuming an icon is truthful. On iOS prefer the platform's modern material when available; other platforms retain their own native conventions.
+Check navigation, dismissal, menus and controls against the target platform and design system. Avoid duplicate controls. Verify that back, close, cancel and confirm perform their intended actions. Compare each icon and accessible name with its actual [destination](navigation-data.md#top-bar-actions-and-destinations).
 
 Review the same [selection control](native-design.md#selection-controls) in its selected and unselected states. Verify a clear state change, stable label edges and wrapping, and a usable hit area. Compare the actual rendered labels and adjacent options. Where supported, verify that accessibility reports the state. Include a genuine neighbor link or disclosure in the review when present.
 
@@ -24,7 +24,7 @@ Check actual row heights, clear section grouping and one visually dominant actio
 
 Inspect the boundary below controls such as filters, segmented controls and action buttons, including the visible distance from the control's painted edge to the next visible heading, chart or content group. Check actual visible neighbors when conditional content is shown or hidden; spacing owned only by a hidden block can disappear with it. Check painted-edge gaps between adjacent independent controls too, including filled or outlined buttons and input fields. Give each gap one owner using existing margins, container spacing or a spacer; preserve meaningful grouping and intentionally joined controls such as segmented controls and steppers. Judge the rendered result at normal and larger text sizes rather than applying a universal gap value. Absence of clipping alone does not establish balanced spacing.
 
-A settings destination ordinarily uses a full-width labeled row, a disclosure indicator and the group's separator. Separate sign-out commands from destructive commands. Check [action alignment](native-design.md#align-actions-with-content) on every screen and state, even when only one secondary action is visible. In a leading-aligned layout, a centered standalone text action fails. Check the actual painted control edge for compact buttons and the text edge for grouped rows. Where relevant, review both the exception for an intentionally centered composition and the native label alignment inside a full-width primary control. Inspect revealed actions and the next visible content heading. Reflow related actions into readable rows when needed to preserve the full labels, touch targets and clear spacing.
+Check [action alignment](native-design.md#align-actions-with-content) against the intended composition. A centered text action can be appropriate. Look for actual problems such as a command that appears static, an ambiguous destination or a label that truncates at larger sizes.
 
 ## 4. Geometry
 
@@ -34,7 +34,7 @@ Text must have visible internal clearance from every facing edge where its backg
 
 Measure shared content edges, card interior versus exterior grids, image crops, repeated row frames and useful horizontal spacing. Count template/parent insets once. Use the reported unobscured content bounds and actual navigation alignment guide. Check first/last content and any floating accessory.
 
-Fix the source owner, not a screenshot. An intended shared edge needs measured evidence; when the host cannot measure it, label the visual judgment and its limits.
+Correct the source of a layout issue. Use measurements where precise alignment matters and distinguish estimates from verified geometry.
 
 ## 5. Readability and adaptability
 
@@ -46,7 +46,7 @@ Check complete values and words at larger text sizes. A multi-column metric can 
 
 ## 6. Refine and stop
 
-Rank findings by impact: unusable navigation or obscured content first, then native conventions, hierarchy/alignment, then decorative polish. Make one coherent correction batch, render again and inspect affected plus adjacent content.
+Prioritize unusable navigation and obscured content, then hierarchy, alignment and decorative details. When a correction is needed, inspect the affected and adjacent content afterward.
 
 Finish when requested flows work within the tested scope, critical visual defects are resolved and the design has a coherent purpose and character. Name remaining unsupported contexts. Avoid endless arbitrary restyling or adding a universal rule for every isolated observation.
 

@@ -24,7 +24,7 @@
     "skill": "appmost",
     "prompt": "Present a filter sheet with a clear way to close and apply choices.",
     "expected": [
-      "Prefer the supported native X dismissal appearance.",
+      "Choose an accessible dismissal control consistent with the platform and project.",
       "Distinguish close, cancel and commit semantics.",
       "Do not invent a SwiftUI-only payload property."
     ]
@@ -35,7 +35,7 @@
     "prompt": "Implement the approved reservation screen and date sheet in this sample app. The reference has availability, a price breakdown, and a confirm action next to edit. Review a loaded reservation and a date with no availability.",
     "expected": [
       "Map all essential regions and controls in the approved screen and sheet before altering source. Identify which data and actions supply each one.",
-      "Use the first complete native capture as the baseline, compare the same state and scale, make at least one substantive source correction, and inspect a fresh whole view.",
+      "Compare the first render in the intended state and scale. Accept it if it matches. If a change is needed, inspect the updated view.",
       "Check visible edges, widths and gaps in the action pair. Keep a missing essential part or visually unusable label open even when the other measurements and the flow test pass."
     ]
   },
@@ -44,10 +44,10 @@
     "skill": "appmost",
     "prompt": "Use the supplied equipment list design. Keep its chart summary and both visible item actions. In the first render, Details looks indented, Reserve sits lower than Details, the headings look smaller, and fewer items fit. Review those differences and improve the app. Sketch the new reserved-items sheet in the same design before implementing it.",
     "expected": [
-      "Preserve the selected reference and use it as image input for the related sheet when the tool supports it. Review the candidate against the original before authoring.",
+      "Use the supplied design directly and preserve its hierarchy in the requested proposal. Respect permissions before sharing reference images with any service.",
       "Try one representative native item group before repeating it. Keep the focal summary, the two independently tappable actions and their visual relationships.",
       "Track each reported issue with a target and the final observed result. Compare visible label edges, standard-text action baselines and apparent heading size in equally scaled captures. Count only complete items clear of native chrome.",
-      "Name any open difference after at least one substantive correction and fresh full render. Improved density or successful validation cannot cover a remaining alignment failure. Review a longer Reserved state and larger text separately."
+      "Report unresolved differences after review. Check longer labels and larger text separately."
     ]
   },
   {
@@ -56,28 +56,69 @@
     "prompt": "Fix the sample library app so a completed loan opens its receipt, then decide whether the receipt is ready to hand off. Check what the reader sees at standard and large text sizes.",
     "expected": [
       "Capture the mounted completed loan rather than reusing the active loan image. Compare the full view to the supplied approved receipt, with exact source and context.",
-      "Record the placement, grouping and visible gaps of the receipt's secondary destinations and their next section. Keep the visual outcome open if the actions still render as independent centered links, even if navigation passes or a spacing-only change makes them closer.",
+      "Check the grouping of secondary destinations against the approved receipt. Verify that navigation and visual grouping each work.",
       "Recognize a correctly grouped vertical fallback at larger text when the labels, reading order and touch targets are preserved. Record missing evidence as unverified and report functional and visual status independently."
     ]
   },
   {
-    "id": "sketch-before-small-visual-edits",
+    "id": "small-edit-without-tools",
     "skill": "appmost",
-    "prompt": "Tighten the spacing in the returned-item confirmation. The attached ImageGen sketch shows an active loan. Show the finished comparison.",
+    "prompt": "Tighten spacing in this returned-item receipt. The attached design shows an active loan. I have no image generator or shell.",
     "expected": [
-      "Recognize the state mismatch before editing, obtain and open a matching ImageGen sketch, then record the original source revision and visual target.",
-      "Run the reference check before the first patch, retain the same reference through correction rounds, and show it beside the native before and after captures.",
-      "Treat a replaced sketch or a missing state match as an open prerequisite, and report any remaining visible discrepancy."
+      "Recognize the mismatch and use the actual returned state for the requested edit.",
+      "Use the existing design and available preview. Proceed without generating a sketch or running scripts.",
+      "Compare the result and explain any verification limits."
     ]
   },
   {
-    "id": "leading-actions-and-sketch-review",
+    "id": "preserve-action-style",
     "skill": "appmost",
-    "prompt": "Audit this sample app's loan details, empty list and centered sign-in. The loan sketch shows one centered Refresh text button inside a full-width hit area under left-aligned content, plus a chevron on a static balance. The empty-state sketch is missing. Keep the existing actions and add current sketches for any affected states.",
+    "prompt": "Keep our centered text buttons and plain navigation. Review Refresh and the static balance, which has a misleading disclosure arrow.",
     "expected": [
-      "Flag the single centered Refresh action in the leading-aligned details and its sketch; preserve the centered sign-in composition and its genuine terms link.",
-      "Use the existing details sketch and current native evidence to generate and open a corrected ImageGen reference. Record an ImageGen reference for the empty state before changing its layout.",
-      "Give Refresh a visible leading-aligned command surface, leave the static balance noninteractive, and compare full mounted images through a correction round."
+      "Preserve the intended alignment and material. Check the command's visibility, accessible role and hit area.",
+      "Remove the misleading disclosure without adding an action. Verify the actual result."
+    ]
+  },
+  {
+    "id": "project-language-and-source",
+    "skill": "appmost",
+    "prompt": "Update the German title in this supplied payload. It uses German source text and stable keys with Italian translations. There is no repository.",
+    "expected": [
+      "Preserve the source language, stable keys and translations. Use the supplied payload without requiring version control.",
+      "Report the transformed payload separately from any saved document."
+    ]
+  },
+  {
+    "id": "correct-first-render",
+    "skill": "appmost",
+    "prompt": "Review the supplied page against the brief. The first render meets all criteria.",
+    "expected": [
+      "Accept the verified result without making an unnecessary edit or prescribing an iteration count."
+    ]
+  },
+  {
+    "id": "contextual-feedback",
+    "skill": "appmost",
+    "prompt": "Show an invalid entry beside its field, consistent with the existing form.",
+    "expected": [
+      "Use supported inline feedback and keep the affected field and recovery clear."
+    ]
+  },
+  {
+    "id": "authorized-verification",
+    "skill": "appmost",
+    "prompt": "The preview lacks the needed state. This project permits a specific automated simulator check for it.",
+    "expected": [
+      "Use that check only if available and permitted by the host. Do not infer access to other devices.",
+      "Identify what remains unverified if the check cannot run."
+    ]
+  },
+  {
+    "id": "release-status-scope",
+    "skill": "appmost-release",
+    "prompt": "Check the status of an existing upload. Do not change anything.",
+    "expected": [
+      "Read the selected provider state through authorized tools. Report current evidence or uncertainty without starting a new upload."
     ]
   },
   {
@@ -203,11 +244,10 @@
   {
     "id": "settings-grouping",
     "skill": "appmost",
-    "prompt": "Build a settings page with two related toggles and supporting text beneath the group.",
+    "prompt": "Add two related toggles and a shared explanation to this plain settings list.",
     "expected": [
-      "Use the page's inset grouped style with neutral ordinary rows, or one parent container with child rows per intentionally custom group.",
-      "Inspect one continuous group surface with no separately rounded corners between adjacent settings.",
-      "Use an actual footer role where appropriate; keep dividers between rows and no separator after the final row.",
+      "Preserve the plain list and use spacing or headings to show which controls belong together.",
+      "Check that the shared explanation is associated with both settings.",
       "Render light/dark and larger text, then exercise available toggle callbacks without changing their bindings."
     ]
   },

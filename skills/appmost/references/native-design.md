@@ -1,6 +1,6 @@
 # Native Appmost design choices
 
-This guide states the Appmost package's design preferences, supported authoring choices and current Apple guidance separately. Apply iOS conventions to iOS; use the target platform's own rendering and conventions for Android and web.
+Use these examples where they fit the brief, platform and project. Check the actual Appmost contract for supported choices.
 
 ## Native controls first
 
@@ -8,23 +8,21 @@ This guide states the Appmost package's design preferences, supported authoring 
 | --- | --- | --- |
 | Top-level sections | Existing native tab/page navigation and supported tabbar settings. | A row of bottom buttons that duplicates or hides the real tab bar. |
 | Hierarchical detail | Ordinary push navigation and system back behavior. | A drawn back button inside page content plus the native back control. |
-| Modal exit | The page's native dismissal control, using the standard X appearance where supported. | A custom Close text row added solely to imitate navigation chrome. |
-| Save / finish | A distinct native confirmation action where the contract supports it. | Treating an X as an implicit save or destructive cancellation. |
+| Modal exit | A supported dismissal control with a clear label or accessible symbol. | An ambiguous exit that silently commits or discards edits. |
+| Save / finish | A distinct confirmation action when changes are staged. | An unlabeled control with an unexpected side effect. |
 | Current-page actions | Native navigation/toolbar items or an anchored native menu when suitable. | A permanent stack of large CTA cards for every action. |
 | Choice / input | The corresponding supported picker, toggle, stepper, segmented control or text input template. | Simulated native controls built from decorative labels and images. |
-| Temporary feedback | Existing native dialogs or an appropriate existing toast. | Adding temporary status rows to unrelated configuration/content panels. |
+| Feedback | Inline guidance near a field, a brief status message for completion, or a dialog when a decision is needed. | Hiding a required recovery action in a fleeting message. |
 
-Apple's current toolbar guidance favors standard Back and Close symbols. The package preference is an X for a modal close. Keep its action semantics correct: close preserves progress, cancel may discard, confirm commits, and back traverses navigation. If unsaved changes need a decision, use the supported confirmation flow rather than silently discarding them. [Apple toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [close role](https://developer.apple.com/documentation/swiftui/buttonrole/close).
+Follow platform conventions for Back, Close, Cancel and confirmation. A native X can work for dismissal where supported. Protect unsaved changes and explain what will be discarded. [Apple toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [close role](https://developer.apple.com/documentation/swiftui/buttonrole/close).
 
 A SwiftUI API being available does not mean that an Appmost payload exposes it. Use the existing page dismissal and bar-item contract first. If the required native option is not exposed, report that capability gap instead of inventing a field or rewriting the runtime.
 
 ## Align actions with content
 
-Align a compact button’s visible boundary with the leading edge of the local content group. Leading-align text inside full-width command and disclosure rows. A filled, full-width primary button on that grid can use the system’s centered label. A full-width hit area around freestanding text still reads as a text link. Preserve readable labels and native touch targets.
+Use the project's layout and reading direction. A compact action can align with its heading, a centered command can anchor an empty state, and a toolbar action can sit at the trailing edge. Compare the visible label, painted surface and hit area separately.
 
-Choose by action role. Use a visible button for Refresh, Retry, Copy, Save, or Cancel. Use a segmented control or picker for filters and choices. Use a leading disclosure row for a destination in a content list. Reserve link styling for genuine links, such as terms and licenses on sign-in. A centered text link can fit a deliberately centered sign-in screen. The exception applies to that composition, not to settings or forms that happen to have a centered navigation title. Treat even one freestanding centered text button on a leading-aligned page as a defect.
-
-Group related secondary actions in leading-aligned rows or in a compact horizontal control group. Inspect the painted control and label edges, the space to adjacent content, and every material state where an action appears. A left-aligned text-only command still needs a visible control. Score navigation, command, and selection affordances separately from alignment.
+Choose emphasis by role. A filled button can highlight a primary command. A text button can suit a secondary action when its purpose and interactive state are clear. Keep static facts visually distinct from links and controls. Verify accessible labels, touch targets and wrapping.
 
 ## Selection controls
 
@@ -34,13 +32,13 @@ When an option needs a checkmark or radio indicator, give it a dedicated leading
 
 ## Group settings at the page or container level
 
-For a standard settings form, prefer the page's inset grouped list style. Let that style own the shared group background and outer corners. In Appmost, explicit row backgrounds, corner radii, borders or vertical outer margins can make adjacent rows render as independent cards even when the page already uses inset grouped. Keep those overrides unset on ordinary grouped rows.
+Follow the app's settings layout. A plain list can group related controls with headings and spacing. For an inset grouped list, let the page style own shared backgrounds and outer corners. Explicit row backgrounds, radii, borders or vertical margins can split a continuous group into separate cards.
 
-Use actual header/footer roles for section titles and supporting text. A hidden-background content label is not automatically a section footer. Put separators between related rows and leave the final row's lower edge clear.
+Use supported header and footer roles where appropriate. In a continuous group, check separator placement between related rows.
 
 For a group that needs custom composition or a custom surface, use one container row per group with child rows. Give the background and rounding to that parent; keep child surfaces neutral. Choose either page-owned grouping or an intentionally composed group.
 
-Inspect at least two adjacent settings rows together. They should share one continuous surface, with rounded corners only on the group's outer contour. Check the group boundary, footer and separator alignment in light/dark and larger text.
+Inspect adjacent rows, headings and help text together. Check the intended grouping in relevant appearances and at larger text sizes.
 
 ## Titleless navigation and top-edge images
 
@@ -54,7 +52,7 @@ Do not give multiline headings a tiny, spacer-sized row minimum: some native lab
 
 ## Liquid Glass on supported iOS
 
-Modern standard bars and controls adopt the platform appearance through the host/runtime. Let that native layer own its material. Keep ordinary content surfaces, cards and lists readable and restrained; a modern app does not need glass on every section.
+When the app uses Liquid Glass, let the native layer supply its material and accessibility adaptations. Preserve other supported treatments that fit the design and maintain readability.
 
 Where the current Appmost button contract exposes glassEffect, its choices can include glass, clearGlass and prominentGlass. Verify those values and actual renderer support before authoring:
 

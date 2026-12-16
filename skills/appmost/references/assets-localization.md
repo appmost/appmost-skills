@@ -47,7 +47,7 @@ Validate actual file references and confirm the final native render. Treat file 
 
 ## Localized content
 
-Use English localization source text and keys, with translations in the relevant localization resources. Reuse an existing English key with the same meaning. When replacing a key, update callers and preserve/migrate its translations.
+Follow the project's source language and key convention, including stable identifiers where used. For a new app, use the requested language and the host's supported localization model. Reuse matching keys and preserve existing translations and callers when a key changes.
 
 Use the current translation tools to synchronize referenced keys and supported languages. Validate missing entries, unused keys and language declarations; an automatic key sync does not supply correct translated copy.
 

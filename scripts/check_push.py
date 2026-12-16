@@ -4,7 +4,7 @@ import re
 import subprocess
 import sys
 sys.dont_write_bytecode = True
-from repo_checks import scan_text
+from repo_checks import scan_guidance, scan_text
 
 
 def git(*args):
@@ -33,13 +33,15 @@ def check_range(base, tip):
             if scan_text(path) or any(p.startswith(".env") or p in {".build", "__pycache__"}
                                       for p in path.split("/")):
                 yield commit, "private filename"
-            if oid in seen:
+            key = (oid, path)
+            if key in seen:
                 continue
-            seen.add(oid)
+            seen.add(key)
             data = git("cat-file", "blob", oid)
             if b"\0" in data:
                 yield commit, "binary file"
-            for finding in scan_text(data.decode()):
+            text = data.decode()
+            for finding in scan_text(text) + scan_guidance(path, text):
                 yield commit, finding
 
 

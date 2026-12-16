@@ -11,7 +11,11 @@ The highest-value knowledge changes an agent's decisions and can be verified in 
 | How to iterate | Make guarded source changes and re-render in a stable context. | Preserved source and verified affected content. |
 | What may be claimed/delivered | Separate source, preview, test, build and current provider evidence. | Exact relevant receipts and honest limits. |
 
-Liquid Glass, modal X buttons and tabbar insets are examples of these decisions. They belong because they prevent concrete native/composition mistakes, not because the package should collect every UI opinion.
+## Portability review
+
+Would this instruction help someone using a different language, design system, device or agent client? Keep a requirement only when it follows from the user's request, an applicable contract or a safety boundary. Explain when a recommendation applies and test a different valid choice.
+
+Check the entrypoint, linked guidance, helper text and evaluation criteria together. A simple change should still work without sketch generation, a local shell or version control. Accept a correct first result. Keep private workflows and preferences outside the package.
 
 ## Where guidance belongs
 

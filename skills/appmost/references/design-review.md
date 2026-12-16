@@ -20,8 +20,10 @@ Do not hide excessive spacing by clipping text or applying a small maximum heigh
 
 ## Review loop
 
+Choose checks proportionate to the task. Skip adjustment steps if the result already meets the brief. The measurement script below is optional.
+
 1. Discover list_preview_contexts and choose supported variants for the actual target.
-2. Use review_page when available. Record its revision, renderContext, model paths, measured frames and image path. Keep comparison coordinates in one logical space.
+2. Use review_page when available. For detailed comparisons, retain the relevant revision, render context and measurements in one logical coordinate space.
 3. Inspect the complete page at readable size. Check alignment, text hierarchy, truncation, controls, contrast, media cropping, empty space and navigation. Inspect the states users actually encounter, including first-use, signed-in, recovery and edited-sheet states when relevant. A signed-out or default preview cannot verify an authenticated variant. Use the existing isolated preview/test dataset or a clearly labeled synthetic fixture.
 4. For supported narrow alignments/gaps, call plan_layout_adjustment with the returned nodes, exact revision and same context. Pass its plan unchanged to apply_layout_adjustment. Read the measured result and verification flags.
 5. For other changes, edit existing source properties through a guarded operation. Render again and verify affected elements and surrounding content.
@@ -51,7 +53,7 @@ Label native SwiftUI, other native renderers and web output accurately. A web re
 
 Where run_preview_test supports isolated input callbacks, exercise the relevant control and assert its effect on dependent content against the exact saved source. Logical row visibility can include offscreen content; inspect a supported scroll export before claiming the last content is reachable above floating native chrome. A separately authored empty-state fixture verifies that state, not the tap or transition that would produce it. Preserve the original source-bound receipt and identify unsupported actions explicitly.
 
-Use app-owned rendering rather than desktop capture or UI automation. If the required renderer is unavailable, finish source checks and report the precise unverified visual variant.
+Prefer app-owned rendering. Other capture or automation methods require appropriate user authorization and host permissions. When a comparable render is unavailable, finish source checks and identify the unverified variant.
 
 Platform reference: [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/). Fetch relevant current component guidance when a task depends on platform-specific behavior.
 

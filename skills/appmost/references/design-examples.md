@@ -30,13 +30,13 @@ Pass those arguments to list_row_templates after confirming its input schema. Br
 
 Check: one tab bar, stable root selection/back navigation, aligned covers/headings/list text, compact repeated rows, readable long titles, and the last item's clearance above native chrome. Review the actual image; a good composition description is not a rendered result.
 
-## Modal filter: native X and meaningful confirmation
+## Modal filter with staged choices
 
 Brief: present a short filter task from a toolbar item.
 
-Use an existing supported modal page/sheet and native controls for the choices. Provide the native X dismissal appearance and a separate Apply action only when choices are staged. Choose whether dismissal preserves or discards unapplied changes from the user's intended interaction; make any necessary decision explicit.
+Use a supported sheet and native choices. Match the dismissal control to platform conventions. For staged changes, provide a separate Apply action and make the effect of dismissal clear.
 
-Common generated failure: draw a large Close pill inside the body, add a second custom navigation header, and use X to silently submit or discard a form.
+Common failure modes include duplicate headers and silently discarding or submitting changes on dismissal.
 
 Improvement: let native chrome own title/exit/action placement. Use a standard existing picker/toggle/segmented template. Keep the body focused on the choices, not on reproducing a sheet's controls. Verify the one appropriate exit and the actual effect of Apply versus close.
 
@@ -44,7 +44,7 @@ Improvement: let native chrome own title/exit/action placement. Use a standard e
 
 Brief: browse a collection and control playback.
 
-Let the native tab/navigation/accessory host provide glass. Use strong artwork and clear content hierarchy beneath it. An exposed clearGlass control may fit over rich media, but standard readable content remains an ordinary surface. Use prominent emphasis for the most important action only.
+For an iOS design using glass, let native bars and controls supply the material. An exposed clearGlass control may fit over rich media if contrast holds. Keep playback controls readable.
 
 Common generated failure: translucent material on every card, a drawn mini player over the system accessory, tinted text over bright artwork and a broad opaque plate that hides native material.
 
@@ -106,4 +106,4 @@ Example starting roles on a plain phone page: 24–28pt feature title, 14pt meta
 
 Keep small gaps inside the feature and a larger, deliberate gap before the saved section, counting header-template spacing once. A content-sized label with heading typography can fit a compact section better than a spacious header template. Review any inherited separators when composing adjacent text rows so that one editorial block does not become an accidental ruled table. Keep required text, controls and adaptive growth.
 
-Check the source and image separately: the Read control remains visible and opens the real detail; all records remain; the feature title is stronger than a generic section label; unboxed text and the standalone button share a deliberate grid; the excerpt-to-next-section gap is intentional. Retest two independent generations and a nearby app category before treating a recipe as reliable.
+Check that Read opens the intended detail, the feature remains prominent, and all items remain reachable. Inspect the spacing between the excerpt, action and next section at relevant text sizes.

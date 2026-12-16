@@ -4,7 +4,7 @@ description: "Prepare and verify delivery of apps built with Appmost: App Store/
 license: "Appmost Skills Limited Use License 1.0. See LICENSE.txt."
 metadata:
   author: "Appmost"
-  version: "0.1.31"
+  version: "0.1.32"
   appmost-document-version: "2"
   appmost-format-reviewed: "2.2.0"
   appmost-format-review-date: "2026-11-14"
@@ -54,4 +54,4 @@ Separate local validation, visual review, build completion, upload acceptance, p
 
 Do not describe a pending review as published, a local preview as a store binary, or a cancelled workflow as a store withdrawal or credit refund. If the host lacks a requested review/public-launch operation, provide the exact prepared manual handoff instead of implementing a second publishing client.
 
-Keep credentials and private account/customer information out of reusable reports. Use app-owned domain tools and existing authentication; do not use computer control, mailbox inspection or personal-device access as an implicit verification fallback.
+Keep credentials and private account or customer details out of shared reports. Prefer app status tools and existing authentication. Use only verification methods authorized for the specific account, environment and task.

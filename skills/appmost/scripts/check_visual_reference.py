@@ -1,4 +1,4 @@
-"""Record and check the ImageGen file selected for a visual change."""
+"""Optionally record and verify a local reference image for comparison."""
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256

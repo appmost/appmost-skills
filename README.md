@@ -40,11 +40,11 @@ Develop and test candidates on staging, then promote verified content to main wi
 
 - Discover the connected host's actual tools and current schemas before authoring.
 - Use focused template queries and structured edits instead of repeatedly transmitting an entire project.
-- Review actual images and layout measurements, then make narrow revision-guarded corrections.
+- Check rendered results and make focused, revision-guarded corrections where needed.
 - Distinguish a preview image, a build receipt, review acceptance and current store availability.
 - Preserve existing authorization boundaries, project data and concurrent changes.
 
-The appmost skill includes native-control preferences, modern iOS Liquid Glass guidance, Appmost-specific inset rules, worked design recipes and a measured visual-review routine.
+The appmost skill follows the project's language, design system and target platform. It includes examples of native controls and Appmost layout behavior. Image generation, sketches and local measurement scripts are optional.
 
 Both skills include an installed format compatibility record: targeted document major, exact reviewed public format release, review date, evidence scope and immutable source. That review baseline is separate from the skill version and the running host's capabilities. Read [compatibility](docs/compatibility.md) for the current baseline and update process.
 

@@ -1,35 +1,31 @@
 # Implementing an approved visual reference
 
-Use this for visual changes to Appmost apps. Keep the selected design direction and review how the native presentation realizes it. The requested degree of fidelity determines the visual checks.
+Use this guide when matching a design. For routine edits, work from the brief and current app.
 
-## Sketch before implementation
+## Choose a reference
 
-List the affected screens and meaningful presentations, including sheets, signed-in roles and conditional states. A visual change of any size needs a saved ImageGen image that depicts the state being changed. Open an existing matching approved original when there is one. If the user supplied another visual reference, retain it and use it as input for the ImageGen sketch. When a matching sketch is missing, use ImageGen and open the result before authoring.
+Use the approved design, existing screen or written requirements. Check the intended state. An active loan can show the style of a receipt, but only a completed loan can show the returned state. Use relevant parts of a mismatched reference and explain significant uncertainty.
 
-For a whole-app review, account for each page and meaningful state. Open the matching ImageGen reference and compare its action roles, alignment and native chrome with the current rules. If the reference is missing or breaks a required rule, regenerate it using the existing reference and native capture as inputs where available. Preserve the essential data, actions and hierarchy. Open the revised sketch and resolve the failed visual rule before using it to guide implementation. In the whole-app inventory, pair each presentation with its specific sketch or panel, native capture, and open checks. A sibling can share a sketch when its hierarchy, data role, actions and chrome match. A container with no visible content can point to its mounted children. A sign-in gate cannot stand in for the signed-in screen. Keep any missing references or comparable renders open. Before adopting a regenerated sketch, check that each control has the same role as in the app: commands have visible surfaces, only destinations get disclosure arrows, and static facts stay static.
+When asked for alternatives, preserve the original and compare proposals against the brief. Share images with other tools only when authorized. Verify implementation with a real render of the intended state.
 
-Before the first UI edit, save a small record in the existing task evidence. Use the exact unedited revision or immutable source snapshot, page ID, state, ImageGen artifact or approval evidence and at least one observable comparison target. Capture the unedited native baseline for the same state when it exists. Name a new presentation or an unavailable comparable baseline in the notes. Run the bundled [reference checker](../scripts/check_visual_reference.py), with the current source revision as reported by the editor or source inspection.
+## Optional reference check
+
+For repeated comparisons, the [reference checker](../scripts/check_visual_reference.py) can detect changed image bytes or mismatched page, state or revision. It cannot verify approval or visual quality. Skip this step when unnecessary or when Python or local files are unavailable.
 
 ```sh
 python3 -B scripts/check_visual_reference.py record review.json \
   --page receipt --state returned --revision SOURCE_REVISION \
-  --image sketch.png --provenance 'ImageGen output and its selected reference' \
+  --image reference.png --provenance 'Approved receipt design' \
   --target 'The return date and receipt action share the summary group'
 python3 -B scripts/check_visual_reference.py check review.json \
   --page receipt --state returned --revision SOURCE_REVISION
 ```
 
-Run the check from the installed skill directory or use its absolute script path. Keep the record and images in the task workspace. The check requires a real local image and verifies its stored digest, declared state and starting revision. Inspect the actual distinguishing content and actions to confirm the state and ImageGen provenance. If the prerequisite is missing or the check fails, resolve it before editing that presentation. Continue independent investigation or functional verification when possible. Later rounds can run `check` without `--revision` to verify the same page, state and reference bytes against an edited source.
-
-When generating a related or revised sketch, supply the chosen reference or relevant neighboring screens as image inputs. In the brief, say which regions, content density, relative type emphasis, shared edges, control placements and native chrome to carry over and which parts may change. With no visual input support, use a written description of those relationships and record the limitation. Open the original and candidate images together before implementing. If an essential region disappears, two controls move onto separate rows, or a focal component becomes a generic list, correct the sketch first. An approved sketch stays the target until the user or established design decision process accepts a materially different direction.
-
-On iOS versions that support Liquid Glass, keep the applicable native navigation bar and tab bar consistent across ImageGen alternatives. Use a current native capture of the chrome when available. Before choosing a sketch, check the title and Back or Close placement, the floating tab bar, its selected tab and the content insets. Compare those same relationships in the native render. Let the system own the material and its accessibility adaptations. A presentation without a bar keeps that navigation structure. See [native design choices](native-design.md#liquid-glass-on-supported-ios).
-
-Confirm which native components own the title, navigation, list rows and input. Save the reviewed sketch and its creation date with the screen and state it covers. If generation is unavailable, record the missing sketch and continue independent work. A sketch made after a screen was built can guide a subsequent revision. Record the implementation it was compared against and retain the actual order of work.
+Use the installed script path. Keep records private as they include the local image path. Omit `--revision` for later comparisons when the source has changed and the design target stays the same.
 
 ## Map the complete reference before building
 
-Work screen by screen, including new modals and material states such as a selected period, a populated and empty list, or an error with a recovery action. Use the reference selected by the user. Keep a short map in the existing task notes for substantial design work.
+For substantial work, a short map can help identify which data and actions support each part of the design.
 
 | State | Essential part of the reference | Intended native component and data or action | Evidence or open discrepancy |
 | --- | --- | --- | --- |
@@ -50,9 +46,9 @@ A layout can contain every part of the map yet push the key content out of view.
 
 ## Compare before declaring completion
 
-**Define what passes.** Start with the complete reference map and every visual issue the user raised. Give each issue its own check in the task notes and keep it through the final comparison. Then include the essential composition checks that the screen needs, covering placement, type hierarchy and scale, alignment, spacing or repeated-item density. Choose a target and an observable condition or tolerance before editing. Record the baseline and current observation, the image or measurement that proves it, and a status of pass, fail or unverified. For repeated rows, compare the same signed edge deltas and distances in at least two rows when available. A problem remains open if an adjacent element improves while the reported difference persists.
+**Define what passes.** Check the issues the user raised and the relationships that matter to the design. For a small edit, a direct visual comparison may suffice. When precise fidelity matters, choose relevant tolerances and use the measurement techniques below.
 
-**Use the same viewport coordinates.** Match the viewport, renderer, appearance, language, text size, scroll position, fixture content and control states across app renders. Keep full originals. For screenshots, crop each viewport once, use the same viewport origin, and apply one proportional scale per image if needed. Record crop, scale and any missing context. Use viewport coordinates to check placement and within-component deltas to check alignment or spacing, such as `action.left − label.left`. A content-aligned close-up can help diagnose a group after you record its viewport position. Inspect the complete capture for native chrome, insets and scroll reachability. Document intentional native differences with the content checks they still need to satisfy.
+**Match the viewport.** Use the same renderer, appearance, language, text size, scroll position and control state where possible. For close comparisons, align viewport origins and scale images proportionally. Distinguish screen placement from spacing inside a component.
 
 **Measure the visible relationship.** Prefer `review_page` and, when exposed, `compare_page_layout` for the app's before/after geometry. Bind the image to its source revision and render context, and use the returned model paths to find the relevant template or property. Verify whether a reported frame bounds the whole control, its text layout or the visible glyphs. Use comparable edges and units on both sides. For a raster-only sketch, use crop guides or a few tight regions around the same visible glyphs or edges. Record rendered image pixels or percentages of viewport width when the logical scale is unknown. Confirm estimates at readable size and allow for raster noise. Check type role, apparent size and weight, wrapping and line spacing by eye. Use source or renderer evidence for font identity, logical font size, exact baselines and touch targets.
 
@@ -67,17 +63,13 @@ For example, an equipment list has a name and availability on the first line, wi
 
 If the images disagree with template or validator output, inspect the images at readable size and trace the owning component. Use a surgical crop, vertical guide or overlay to resolve uncertainty while retaining the full comparison.
 
-**Correct the biggest visible issue first.** Use the first native render as the baseline. Trace the main discrepancy to the owning row, container or native component before editing. Check template slots, default alignment and intrinsic insets against the current contract and the rendered output. Correct the most consequential fixable issue or batch changes with one cause. Remeasure every selected relationship and inspect the entire affected view in the fresh render, including its lower controls and adjacent content. Record the target, observed difference, change, fresh result and pass/open state. A shorter row can leave both actions on the wrong line. Equal-width buttons can still leave an oversized gap, so compare the actual painted edges as well as the widths.
+**Address visible issues.** Trace a discrepancy to the owning row, container or native control. Check template slots and intrinsic insets. After a correction, inspect adjacent content too. Equal button widths can still leave an oversized gap.
 
 **Review adaptations in their own states.** Use a narrow supported width, larger system text or a long translation when these can change the layout. Use meaningful fixtures such as both toggle states, long values and an empty or error state. Allow natural wrapping and reflow while preserving action meaning, focus order, independent touch targets and scroll access to the last important control. Verify critical activation and data-driven transitions with an applicable app-owned test.
 
-Plan one to three iterations per new or redesigned screen or modal, with at least one substantive source correction after the baseline. Use two or three when initial differences are substantial, a correction changes neighboring layout, or the requested quality calls for closer fidelity. A completed round requires a comparison, a source correction and inspection of a fresh full render. A repeat build or capture alone contributes no round. If a meaningful correction or comparable render is unavailable, report the incomplete round.
-
 ## Decide visual acceptance
 
-Mark a screen visually complete only when its essential reference regions and every user-reported issue pass in the final matching-state evidence, including agreed native adaptations. Keep acceptance open for a missing or demoted key region, obscured action, incorrect selected state or data meaning, unusable text, or materially wrong placement, density or spacing. Progress on one issue cannot compensate for another failure. At the final planned round or deadline, report the exact open differences and any missing comparable capture. Check that the fix works in relevant adapted states and that final content remains reachable. A signed-in variant needs its own capture. Inspect individual screens and relevant scroll positions at readable size, even when a contact sheet documents coverage.
-
-Record which state and source revision the image proves, the number of completed rounds, and the specific remaining discrepancies. Report visual acceptance, source checks and running-app behavior separately. A fixture screenshot can prove the intended composition. Verify a real state change or destination through the supported action in a running app or applicable app-owned test. A successful response without the intended visible result leaves the transition open.
+Stop when the result meets the brief. A correct first render needs no further edits. Resolve obscured actions, incorrect states and unreachable content where possible. Identify unresolved differences and missing evidence. A fixture can demonstrate layout. To verify a transition, exercise the supported action and inspect the resulting state.
 
 ## Disclosure on rich content
 
@@ -103,6 +95,4 @@ Pixel differences or SSIM can flag changed regions when images are aligned. LPIP
 
 ## Evidence and handoff
 
-Use the existing task notes for one compact record per affected presentation. Include a newly reachable materially different state even when the change was limited to navigation or data. Record the selected sketch, exact source revision and native context, full baseline and final captures, and each completed correction round. For each required relationship or reported defect, record the reference target, the final visible observation or measurement, and `pass`, `fail` or `unverified`. For nearby secondary actions, include grouping, visible text alignment, the gap between actions and the gap to the next visible section. Check the standard layout and any relevant larger-text reflow.
-
-Show the locked ImageGen sketch, baseline and final native image together at a comparable width. Cite the record and each round that produced a fresh reviewed image. Only mark visual status complete when the required checks pass in that exact presentation. Keep missing or mismatched evidence open. A clean automatic validator, successful flow test or a shorter gap cannot resolve a visual check that still fails. State the visual and functional outcomes separately in the handoff. Keep this evidence in the app's private workspace. Explain adaptations and capability gaps. Distinguish fixture composition from the live data/navigation flow: selecting an item must populate its destination through the actual supported action before that flow can pass. Opening a destination with no selection should yield an intentional empty state, not an indefinite placeholder loader.
+Summarize the result and remaining differences. Include comparable captures or measurements when requested or useful. For detailed audits, identify the source, renderer and state each capture covers. Keep private evidence in an authorized location. Report visual findings separately from tested behavior.

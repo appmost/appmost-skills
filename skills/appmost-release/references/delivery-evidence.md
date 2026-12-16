@@ -1,6 +1,6 @@
 # Delivery evidence
 
-Record evidence in ordinary project notes or the tool's existing receipt format. Do not add evidence fields to the .appmostapp document schema.
+Use the evidence relevant to the requested outcome. For a simple status check, a concise provider readback can suffice. For detailed handoffs, use project notes or existing receipts. Keep evidence outside the app document.
 
 | Claim | Evidence needed | Insufficient substitute |
 | --- | --- | --- |

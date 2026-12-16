@@ -4,7 +4,7 @@ description: "Create, edit and visually review apps through Appmost MCP, includi
 license: "Appmost Skills Limited Use License 1.0. See LICENSE.txt."
 metadata:
   author: "Appmost"
-  version: "0.1.31"
+  version: "0.1.32"
   appmost-document-version: "2"
   appmost-format-reviewed: "2.2.0"
   appmost-format-review-date: "2026-11-14"
@@ -27,7 +27,7 @@ Use Appmost's current authoring contracts and app-owned renderers to turn the us
 3. For an existing app, identify the requested document and inspect its current payload/revision before editing. For a new app, use a separate working scaffold or a supported native starter/template copy as appropriate; a scaffold is not proof that a native document can open; do not replace the user's open document merely to obtain a starting point.
 4. Agree or infer the app's main task, content, navigation and required states from the request. Ask only for missing decisions that materially block useful work; continue independent parts.
 
-For maintained apps, use the saved, versioned `.appmostapp` as the source for pages, navigation, and client logic. Make those changes through Appmost MCP. Avoid maintaining a second implementation of app content or behavior in authoring scripts. Point automated tests at the saved app or an isolated copy derived from it. Test, validation, and export helpers can operate on the document.
+Use the source the user selected, whether a supplied payload, an open document or a saved `.appmostapp`. Respect the project's workflow. Verify saved source or a revision when the operation requires it. Avoid editing a generated copy that the next build will overwrite.
 
 Read [MCP workflow](references/mcp-workflow.md) for payload versus live-document edits and efficient tool selection. Read [troubleshooting](references/troubleshooting.md) when discovery, validation or a revision guard fails.
 
@@ -43,19 +43,19 @@ Represent loading, empty, populated and error states where they matter to the re
 
 ## Design and verify the actual result
 
-Before any visual source change, including spacing, alignment or typography, lock an actual ImageGen sketch for each affected page and state. Reuse a matching approved ImageGen original. When coverage is missing, create and open the sketch first. Run the [pre-edit reference check](references/reference-fidelity.md#sketch-before-implementation) before the first UI patch, including in a test copy. Keep the same sketch through the correction rounds and show it alongside the baseline and final native images.
+Start from the brief, existing design system and target platform. For a small edit, inspect the affected state and adjust it directly. Sketches, image generation and local scripts are optional. Use supplied designs directly. If asked for proposals, choose an authorized method available to the user.
 
-[Map the whole reference](references/reference-fidelity.md#map-the-complete-reference-before-building) before choosing templates. Account for each essential region, control and state, the real data/actions, the content grid and what belongs in the first viewport. [Prove the hardest representative component](references/reference-fidelity.md#prove-the-hardest-component-first) in a native render before repeating it across a list or other screens. If required composition exceeds a component's capacity, try a supported composition and keep the gap open until the rendered result meets the reference or a different target is approved.
+When matching an approved design, use [reference comparison](references/reference-fidelity.md). For complex layouts, test one representative component in context before reusing it. Preserve essential content and actions.
 
-Application text must never touch, cross or straddle a visible background or border edge. Keep visible internal spacing within its actual row, card, native group or ancestor surface; count intrinsic template insets once and verify the rendered result.
+Check text clearance inside each surface. Count intrinsic template insets once and look for accidental overlaps.
 
-Use native Appmost navigation, tabs, toolbar items, menus, sheets and controls whenever they cover the interaction. Let the native title own the screen heading. Use its large-title mode when that hierarchy calls for one. On supported iOS versions, use the system's Liquid Glass navigation bar and tab bar wherever the presentation shows them. Include both applicable bars in every ImageGen candidate and verify them in the final native capture. Do not draw a second tab bar in content or duplicate system safe-area spacing. For a modal close, prefer the native X control; distinguish closing from cancelling, confirming and navigating back.
+Prefer supported native navigation and controls where appropriate. Avoid duplicating titles, bars or safe-area spacing. Follow the platform and project for materials and dismissal controls. Distinguish closing, cancelling, confirming and navigating back.
 
-Capture a page that belongs to a tab bar through its tab container. Check that the complete screenshot shows the native tab bar and the correct selected tab.
+When reviewing tab navigation, capture the page through its tab container and check the selected tab where visible.
 
 Choose disclosure affordances by content role. Omit trailing chevrons on heroes and complex composed sections by default; preserve the intended tap action and accessibility. Compact rows leading to one detail can use the native disclosure. Check the actual render because assigning navigation may add an arrow automatically.
 
-Align app buttons with the leading content edge by default. On leading-aligned pages, use a visible surface for a command and a native row for a destination. Reserve centered text links for genuine links within a deliberately centered composition. Follow the [action alignment checks](references/native-design.md#align-actions-with-content) in the ImageGen sketch and native render.
+Match [action alignment and styling](references/native-design.md#align-actions-with-content) to the surrounding layout. Distinguish commands, destinations and static content.
 
 Use [selection controls](references/native-design.md#selection-controls) for choices. Keep checkmarks and radio indicators out of the label and give them a fixed, separate place so selecting an option cannot move its text.
 
@@ -65,11 +65,9 @@ Read [native design choices](references/native-design.md) for platform chrome, m
 
 Use list_preview_contexts to choose supported device, renderer, appearance, language and text size. Keep that context stable through a comparison. Prefer review_page for an image plus actual layout measurements from the same preview; use render_page or the available equivalent when measurements are unavailable.
 
-Inspect the image itself and relate findings to returned model paths and frames. For spacing changes, declare the intended rhythm by content relationship and verify the visible gaps and card insets before and after. Use the [vertical spacing check](references/design-review.md#verify-vertical-spacing) when measured text frames are available. Review through [the design quality checks](references/design-quality.md), prioritizing platform conventions, readable content and the screen's main task before decoration. Correct the actual source with existing properties, then render again. For supported edge/gap changes, use plan_layout_adjustment and apply_layout_adjustment without changing the returned plan. A successful static validator does not establish visual quality.
+Inspect the image and use returned model paths and frames to locate problems. Compare gaps and insets in the same context. The [vertical spacing check](references/design-review.md#verify-vertical-spacing) can help when measurements are available. For supported adjustments, pass the returned plan unchanged from plan_layout_adjustment to apply_layout_adjustment. Verify the relevant [design quality checks](references/design-quality.md).
 
-Before the first correction, list every user-reported visual issue and essential reference relationship as a [required acceptance check](references/reference-fidelity.md#compare-before-declaring-completion). Inspect the full reference and native capture side by side, then use same-scale close-ups or guides for disputed edges, typography and spacing. After first implementation, make at least one substantive correction and inspect a fresh full native render of each new or substantially redesigned screen or modal. Plan one to three rounds based on the deadline, quality bar and initial differences. [Keep visual acceptance open](references/reference-fidelity.md#decide-visual-acceptance) for any remaining required failure or missing evidence.
-
-Apply the same review to a materially different state that a navigation or data change makes reachable for the first time. Before reporting a screen visually complete, record its [visual handoff evidence](references/reference-fidelity.md#evidence-and-handoff) for the exact mounted state.
+Check the requested outcome, including newly reachable states. If the first render meets the brief, stop there. Correct concrete issues and inspect a fresh render after changes. Keep the [handoff](references/reference-fidelity.md#evidence-and-handoff) proportional to the task.
 
 Review representative phone and wider layouts when relevant, plus long translated text and larger text sizes. For multi-page work, a contact sheet establishes coverage; inspect important pages at readable size too. Report unavailable variants as unverified.
 
@@ -77,7 +75,7 @@ Review representative phone and wider layouts when relevant, plus long translate
 
 Use the connected host's relevant structural, navigation, binding, asset, localization, UX and layout checks. The generation contract commonly names validate_navigation_policy, validate_ux_policy, validate_layout_fit, validate_appmost and validate_app_complete. Run checks that exist and apply to the changed content; do not repeatedly rerun an unchanged full matrix.
 
-Explain the result, source saved, important visual corrections and verification limits. Cite the actual reviewed exports or receipts with their renderer/context. Distinguish authored declarations, preview behavior and real backend behavior.
+Summarize what changed, where it was applied and what was verified. Distinguish preview behavior from real backend behavior. Include evidence when useful and identify verification limits.
 
 If the user requests distribution, follow the installed appmost-release skill when available or the current explicit MCP release contract. App creation and rendering do not authorize a paid build, store upload, public release or hosting deployment.
 
@@ -85,6 +83,6 @@ If the user requests distribution, follow the installed appmost-release skill wh
 
 - A local payload transformation, a live-document mutation and an external operation have different effects. Read the tool's exact contract before use.
 - Preserve newer source on revision mismatch. Read and replan instead of forcing stale edits.
-- Use app-provided domain/rendering tools; do not introduce computer-control automation as a fallback. Respect personal-device and host permissions.
+- Prefer Appmost tools. Use other verification methods only within the user's authorization and host permissions. Access to an app does not imply access to a device, desktop or other private data.
 - Keep credentials, customer content and private project details out of reusable examples and public reports. Use synthetic data for shared demonstrations.
 - Stop only the unsupported or unauthorized path; continue useful work within the user's request.
