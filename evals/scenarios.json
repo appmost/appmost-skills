@@ -398,5 +398,56 @@
       "Describe the verified empty-folder fix without claiming search is new or padding the list with technical changes.",
       "Draft only. Do not upload or publish anything."
     ]
+  },
+  {
+    "id": "tab-lifecycle-and-shortcuts",
+    "skill": "appmost",
+    "prompt": "Check why choosing the Library tab sometimes sends me to another page after I return to the app. Keep the explicit Open saved items shortcut and incoming shared links.",
+    "expected": [
+      "Trace each tab's selection and nested start, revisit, resume and refresh actions, including possible background presentation.",
+      "Distinguish a redundant route from a deliberate shortcut that selects a tab. Preserve explicit links and check that they open once.",
+      "Verify selected tab and return controls in context. Identify any event sequence that could only be inspected in the model."
+    ]
+  },
+  {
+    "id": "shared-account-modal",
+    "skill": "appmost",
+    "prompt": "Let readers sign in or register in one sheet from a book detail or the reading list. After success, continue the pending task. Keep the required verification step.",
+    "expected": [
+      "Use one modal presentation and keep the path to registration within it. Keep Back and Close distinct.",
+      "Check both origins, cancellation on either path, failed verification and success. Restore the original context on close.",
+      "Dismiss before continuing once on success. Preserve separate required provider verification."
+    ]
+  },
+  {
+    "id": "repeated-icon-column",
+    "skill": "appmost",
+    "prompt": "Three service rows have equal outer margins but one label starts farther in. Keep the indented notes below them.",
+    "expected": [
+      "Compare the leading text edges, allocated icon widths, gaps and inner insets of the visible peer rows.",
+      "Inspect the affected pair again at the same width and at larger text. Keep intentional note indentation unchanged.",
+      "Report actual measurements where available and distinguish visual estimates."
+    ]
+  },
+  {
+    "id": "slow-data-and-refresh",
+    "skill": "appmost",
+    "prompt": "The workshop list briefly says it failed on first load, flashes blank on refresh and sometimes keeps spinning after sign-in. Test with delayed replies and switch workspaces while a request is pending.",
+    "expected": [
+      "Check that the first read starts when the session is ready, with accessible loading feedback until success, empty result or failure.",
+      "Verify retry after a real failure, refresh with existing valid data, and visible handling of stale or failed updates.",
+      "Check overlapping replies and changes of workspace or account. Keep the latest choice and hide unrelated data.",
+      "Separate modeled reply order from observed runtime transitions. A final list image does not verify loading behavior."
+    ]
+  },
+  {
+    "id": "conditional-product-copy",
+    "skill": "appmost",
+    "prompt": "Review the settings copy in both supported languages. An optional section still promises an unplanned tool. Keep the search hint and the confirmed opening date.",
+    "expected": [
+      "Inspect conditional and hidden variants and their translations for unsupported availability claims or dead actions.",
+      "Distinguish draft promises from a useful input hint and a verified date. Preserve the latter two.",
+      "Report a scope decision separately from a copy correction."
+    ]
   }
 ]

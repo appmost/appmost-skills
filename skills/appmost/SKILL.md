@@ -4,7 +4,7 @@ description: "Create, edit and visually review apps through Appmost MCP, includi
 license: "Appmost Skills Limited Use License 1.0. See LICENSE.txt."
 metadata:
   author: "Appmost"
-  version: "0.1.34"
+  version: "0.1.35"
   appmost-document-version: "2"
   appmost-format-reviewed: "2.2.0"
   appmost-format-review-date: "2026-11-14"
@@ -39,7 +39,7 @@ Read [navigation and data](references/navigation-data.md) when adding links, lis
 
 Read [assets and localization](references/assets-localization.md) for image selection/generation, real bundle resources, source language and translated content. Choose imagery by content role and available tools; follow the host's image workflow without requiring a particular client or provider. Declaring or binding an image is not proof that its bytes exist.
 
-Represent loading, empty, populated and error states where they matter to the requested app. Preserve useful content, accessibility and functioning navigation during visual changes.
+For data-backed screens, check [first load, refresh and recovery](references/navigation-data.md#first-load-refresh-and-recovery). Preserve useful content, accessibility and functioning navigation during visual changes.
 
 ## Design and verify the actual result
 
@@ -51,7 +51,7 @@ Check text clearance inside each surface. Count intrinsic template insets once a
 
 Prefer supported native navigation and controls where appropriate. Avoid duplicating titles, bars or safe-area spacing. Follow the platform and project for materials and dismissal controls. Distinguish closing, cancelling, confirming and navigating back.
 
-When reviewing tab navigation, capture the page through its tab container and check the selected tab where visible.
+Review [tab transitions and account entry](references/navigation-data.md#tab-transitions) from the real entry points. Capture the page through its tab container and check the selected tab, presentation and return path.
 
 Choose disclosure affordances by content role. Omit trailing chevrons on heroes and complex composed sections by default; preserve the intended tap action and accessibility. Compact rows leading to one detail can use the native disclosure. Check the actual render because assigning navigation may add an arrow automatically.
 
@@ -75,7 +75,7 @@ Review representative phone and wider layouts when relevant, plus long translate
 
 Use the connected host's relevant structural, navigation, binding, asset, localization, UX and layout checks. The generation contract commonly names validate_navigation_policy, validate_ux_policy, validate_layout_fit, validate_appmost and validate_app_complete. Run checks that exist and apply to the changed content; do not repeatedly rerun an unchanged full matrix.
 
-Summarize what changed, where it was applied and what was verified. Distinguish preview behavior from real backend behavior. Include evidence when useful and identify verification limits.
+Read the individual findings and warnings even when a check succeeds. Summarize what changed and where. Distinguish model checks, rendered states, interactions and backend results. Identify any transition the available tools could not exercise.
 
 If the user requests distribution, follow the installed appmost-release skill when available or the current explicit MCP release contract. App creation and rendering do not authorize a paid build, store upload, public release or hosting deployment.
 

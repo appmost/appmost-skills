@@ -10,6 +10,8 @@ Can someone identify the screen's purpose, current location and next useful acti
 
 Avoid recurring generated defaults: identical card stacks on every page, excessive gradients, giant empty headers, arbitrary KPI tiles, ornamental eyebrows, repeated CTA buttons and glass on every surface. These can be appropriate only when they communicate real information; a generic style habit is not a reason.
 
+Check user-facing copy in conditional rows, alternate states and relevant translations. Flag placeholder promises and actions that lead to unavailable features. Describe a real limitation or next step briefly. Preserve genuine field hints, verified availability dates and required disclosures. Confirm product scope before removing a feature.
+
 ## 2. Platform and behavior
 
 Check navigation, dismissal, menus and controls against the target platform and design system. Avoid duplicate controls. Verify that back, close, cancel and confirm perform their intended actions. Compare each icon and accessible name with its actual [destination](navigation-data.md#top-bar-actions-and-destinations).

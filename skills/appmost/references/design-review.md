@@ -18,6 +18,12 @@ minCellDynamicHeight is a minimum, not the rendered height. Natural text wrappin
 
 Do not hide excessive spacing by clipping text or applying a small maximum height. A template that renders one label does not gain a subtitle because extra label data was supplied. Confirm the selected template's content capacity.
 
+## Check repeated rows
+
+Compare the first text edge across visible peers in the same group, including the last item and a wrapped label. Matching outer frames can conceal a shifted text column. Measure the space reserved for each leading icon, the gap to its label and the label's own inset. A uniform icon size alone can leave unequal column widths. Keep intentional child indentation and separate groups intact.
+
+For a reported mismatch, identify the affected pair and compare their rendered edges in the same context before and after the edit. Recheck larger text. If only images are available, describe the observed difference without inventing exact distances.
+
 ## Check forms and full-width actions
 
 - Compare a multiline field when empty and filled at the same width and text size. Check the placeholder and first entered line against the field’s top and leading edges. Look for an unexpected jump as typing begins. Allow for intentional changes such as a floating label.

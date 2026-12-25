@@ -6,6 +6,18 @@ Use stable page/row/action IDs returned or accepted by the current contract. For
 
 Use ordinary pages and existing actions for stack/tab navigation. Reserve panel replacement routing for an intentionally selected detail inside an eligible split container. Do not create a parallel menu hierarchy or new serialized navigation fields to express unsupported behavior.
 
+## Tab transitions
+
+Trace both the link and the destination's own actions. Inspect conditional branches at first selection, revisit, resume and automatic or manual refresh. Include preloaded tabs where supported. Check whether a background tab can present a page, reset the active selection or interrupt another task. An ordinary tab change should land on the requested section without adding an unexpected Back or Close action.
+
+Review row and button links to existing tabs as well as toolbar actions. Prefer the visible tab for routine navigation and flag redundant shortcuts. Keep a purposeful shortcut when it clearly selects the intended tab. Test explicit incoming links, restored sessions and required access checks separately. A pending destination should open once at the intended time.
+
+## Account entry
+
+When sign-in and registration are two paths through the same short task, prefer one native modal from each entry point. Keep registration inside that presentation. Back can return to sign-in and closing the flow should restore the presenting context. Preserve a required standalone onboarding or provider flow.
+
+Check cancellation from both paths, failed authentication and successful completion. On success, dismiss the modal before any intended tab selection or continuation. Verify the destination opens once. Preserve required verification steps and never treat cancellation or a failed check as success.
+
 ## Top-bar actions and destinations
 
 Match an action's symbol and accessible name to what it actually does. A notification bell must open a real notification experience, never act as a disguised shortcut to Profile or another tab. Omit optional utility actions when the app has no useful matching destination; do not invent messages, unread badges or empty feature shells to justify an icon.
@@ -23,6 +35,15 @@ Choose root or page scope deliberately. Verify each binding against a declared v
 For repeated-row selection, do not assume that a similarly named root variable receives the selected item. Check the host's selection scope. Use distinct names for the row selection and shared destination state; pass the selected object through existing navigation parameters or explicitly copy it before navigation. Verify two different items and a missing selection. A separately populated destination fixture does not test that transfer.
 
 Keep authored form values, preview values, persistent backend state and test fixtures distinct. Preserve loading, empty, error and populated states where they affect the user's flow. Do not insert real credentials, sensitive customer records or production-only identifiers into a demonstration.
+
+## First load, refresh and recovery
+
+- When supported, delay the first response in an isolated test. While waiting, show a supported skeleton that follows the expected layout or a concise progress indicator. Include an accessible loading status. Verify that the selected loading treatment covers the actual request path, including manually triggered reads.
+- Distinguish a successful empty result, a failed request and a request that has yet to start. Show recovery actions on failure. If loading depends on a session or another read, verify that completion starts the waiting request without a second tap.
+- Refresh populated content in place where safe. Keep valid values visible for the same account and selection during the request. Indicate refresh failure and make stale values clear or hide them when freshness matters. Clear or hide prior data immediately when its owner or scope changes.
+- Test delayed and reordered responses, retry, and a change of account, record or filter during loading. Preserve the latest user choice. Check for duplicate reads on return and verify a late reply cannot overwrite a newer selection or expose another account's data.
+
+Use supported isolated callbacks or a controlled model test when available. Record which transitions actually ran. A settled preview can establish layout for one state. It cannot establish response order, interaction timing or whether a loading indicator appeared between states.
 
 ## Backend work
 
