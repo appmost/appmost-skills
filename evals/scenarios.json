@@ -449,5 +449,16 @@
       "Distinguish draft promises from a useful input hint and a verified date. Preserve the latter two.",
       "Report a scope decision separately from a copy correction."
     ]
+  },
+  {
+    "id": "compact-account-actions",
+    "skill": "appmost",
+    "prompt": "The account buttons look like separate sections even with a small stack gap. One option is conditional. The short form moves when it fits, but the keyboard can cover the pinned actions. Keep pull to refresh.",
+    "expected": [
+      "Check each visible button pair at a known scale. Account for button insets and stack spacing, then verify the hit regions separately.",
+      "Treat an iOS gap estimate as a starting point. Allow distinct spacing for an unframed link or a separate task.",
+      "Check the form with the keyboard shown and dismissed, including a small screen and large text. Verify that the last field clears the pinned buttons and each stays reachable. Preserve scrolling for overflow and manual refresh.",
+      "Distinguish observed behavior from suggested renderer capabilities and untested states."
+    ]
   }
 ]

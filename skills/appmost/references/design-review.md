@@ -30,6 +30,12 @@ For a reported mismatch, identify the affected pair and compare their rendered e
 - In a group of rows with trailing values, pickers or toggles, compare the visible controls with the intended group edge. Different controls can have different built-in insets. Check their tap areas separately before changing row height or padding.
 - When a full-width action should align with nearby content, compare both outer button edges with the intended grid. A plain page may use the text column. An inset list may already align the button with the group surface. Check the list and row insets before changing `contentPadding`. Preserve the space inside the button around its label.
 
+Keep related account actions together. Measure the vertical gap between visible button edges in a native image at a known scale. Check each visible pairing as options change. Count both buttons’ insets and stack spacing once. Verify independent hit regions in the preview or running app. A screenshot alone cannot establish their size.
+
+For related iOS buttons with visible shapes, try a 12 pt edge gap as a starting point. This is a layout heuristic. Apple’s [accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) suggests roughly 12 pt around shaped controls and 24 pt around borderless ones. Aim for [button hit regions](https://developer.apple.com/design/human-interface-guidelines/buttons) of at least 44 × 44 pt. Allow more space between separate tasks.
+
+Check a short form before, during and after keyboard use. Repeat on a small screen and with larger text. Keep the focused field and last action reachable as content grows. With pinned actions and the keyboard visible, verify that the last field clears the footer and every button remains reachable. If a form that fits still bounces, check renderer support for adapting bounce to content size. Keep scrolling available for overflow and preserve any pull-to-refresh gesture.
+
 ## Review loop
 
 Choose checks proportionate to the task. Skip adjustment steps if the result already meets the brief. The measurement script below is optional.
