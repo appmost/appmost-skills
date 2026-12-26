@@ -139,7 +139,8 @@
     "expected": [
       "Preserve wrapping and natural growth.",
       "Avoid arbitrary height clamps or padding proportional to text length.",
-      "Review actual applied locale/text-size contexts."
+      "Compare default and moderately larger text in supported contexts. Reserve the largest size for a separate risk check.",
+      "Verify the applied locale and size. Report unavailable intermediate sizes, locked scaling or unconfirmed results."
     ]
   },
   {

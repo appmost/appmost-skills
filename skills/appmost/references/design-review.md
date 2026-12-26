@@ -65,7 +65,9 @@ Inspect both the row height and its rendered content alignment if the card paddi
 
 ## Coverage and evidence
 
-Prioritize the narrowest supported phone, an intended wider composition, relevant light/dark appearances and long translations. Review larger system text where supported and inspect metadata for a project text-scaling lock. Use contact sheets for page coverage and individual images for detailed judgment.
+Prioritize the narrowest supported phone, an intended wider composition, relevant light/dark appearances and long translations. Use contact sheets for page coverage and individual images for detailed judgment.
+
+For routine reviews, compare the default text size with a moderately larger size, such as two steps up on iOS (XXL). Check `list_preview_contexts` for available intermediate sizes, which can vary by renderer. Verify the applied size in the render metadata. Report any missing intermediate option, scaling lock or unconfirmed size. Add a separate stress test at the largest supported size for accessibility reviews, dense values, pinned actions or suspected clipping.
 
 Label native SwiftUI, other native renderers and web output accurately. A web render does not verify native layout. A preview image does not verify a store binary, authenticated backend or personal device. Check actual device/renderer support before proposing a matrix.
 
