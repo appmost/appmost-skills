@@ -6,6 +6,10 @@ Use stable page/row/action IDs returned or accepted by the current contract. For
 
 Use ordinary pages and existing actions for stack/tab navigation. Reserve panel replacement routing for an intentionally selected detail inside an eligible split container. Do not create a parallel menu hierarchy or new serialized navigation fields to express unsupported behavior.
 
+Treat a trailing disclosure chevron as a promise of a push onto the current navigation stack. Check the destination's presentation as well as the source action. Verify Back returns to the same list and position. Omit the chevron for commands, browser links and modal tasks. A dedicated compose button can open a sheet.
+
+On a tap, prefer opening the destination immediately and loading its content there. When a prerequisite must finish first, acknowledge the press immediately and keep one accessible progress indicator across the whole operation. Put status text in the indicator. While a blocking operation owns a sheet, test dismissal by gesture and by button, cancellation, failure and recovery.
+
 ## Tab transitions
 
 Trace both the link and the destination's own actions. Inspect conditional branches at first selection, revisit, resume and automatic or manual refresh. Include preloaded tabs where supported. Check whether a background tab can present a page, reset the active selection or interrupt another task. An ordinary tab change should land on the requested section without adding an unexpected Back or Close action.
@@ -37,6 +41,10 @@ For repeated-row selection, do not assume that a similarly named root variable r
 Keep authored form values, preview values, persistent backend state and test fixtures distinct. Preserve loading, empty, error and populated states where they affect the user's flow. Do not insert real credentials, sensitive customer records or production-only identifiers into a demonstration.
 
 ## First load, refresh and recovery
+
+For a failed native request, present a concise native alert with a useful next step. Avoid temporary error rows that move the content. Keep persistent empty states and field validation near the relevant content. Show a retry only after a confirmed failure. Keep the last valid result visible during same-context refresh and give manual refresh immediate visible feedback. Prevent repeated alerts from automatic refresh or inactive tabs.
+
+Record transitions with the app's own tools or a simulator when available. Inspect the first and last frames, the presenting page beneath a closing sheet, and gaps between consecutive requests. Check whether a test substitute skips provider-specific feedback or dismissal handling. Test successful, failed and repeated requests independently.
 
 - When supported, delay the first response in an isolated test. While waiting, show a supported skeleton that follows the expected layout or a concise progress indicator. Include an accessible loading status. Verify that the selected loading treatment covers the actual request path, including manually triggered reads.
 - Distinguish a successful empty result, a failed request and a request that has yet to start. Show recovery actions on failure. If loading depends on a session or another read, verify that completion starts the waiting request without a second tap.

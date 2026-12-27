@@ -26,6 +26,8 @@ Choose emphasis by role. A filled button can highlight a primary command. A text
 
 ## Selection controls
 
+Use a consistent native segmented control for comparable short choices, including chart ranges and list filters. Verify immediate press feedback and selection animation before expensive content updates. Test rapid changes and confirm the last selection wins. On tappable rows, check the held state against both opaque and transparent backgrounds. Keep native controls responsible for their own feedback.
+
 Use a supported checkbox or toggle for an independent setting. Use a supported segmented control, radio group or single-choice picker for mutually exclusive options. Pair selection semantics with a visible control that shows the active state. Reserve link styling for genuine links, such as terms or licenses near sign-in.
 
 When an option needs a checkmark or radio indicator, give it a dedicated leading or trailing slot. Reserve the same space and text inset in both states. Never put a selection checkmark inline with the label or append it to the label text. Keep the entire choice usable as one target and expose its selected state to accessibility where the host supports it.
